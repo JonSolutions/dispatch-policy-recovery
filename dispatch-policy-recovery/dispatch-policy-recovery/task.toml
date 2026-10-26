@@ -1,0 +1,45 @@
+schema_version = "1.4"
+artifacts = ["/app/dispatcher.py"]
+
+[task]
+name = "afterquery/dispatch-policy-recovery"
+version = "1.0.0"
+description = "Reconstruct an undocumented legacy job dispatcher exactly from its decision logs, so a digital twin of the production cell reproduces its choices on unseen shifts."
+authors = [{ name = "Yasharth Singh", email = "yasharthsingh1777@gmail.com" }]
+keywords = ["dispatching", "scheduling", "policy-identification", "inverse-scheduling", "digital-twin", "decision-logs"]
+
+[metadata]
+author_name = "Yasharth Singh"
+author_email = "yasharthsingh1777@gmail.com"
+author_organization = "LifeCare Alliance"
+author_profile = "https://www.linkedin.com/in/singhyasharth"
+conflicts_of_interest = "None"
+domain = "mathematical-sciences"
+field = "operations-research"
+subfield = "Identification of production dispatching policies from decision logs"
+category = "Science"
+subcategory = "Operations Research & Optimization"
+tags = ["single-machine-scheduling", "dispatching-rules", "policy-identification", "setup-times", "due-dates", "digital-twin"]
+expert_time_estimate_hours = 6
+relevant_experience = "Production scheduling and dispatching-rule analysis; building simulation twins of manufacturing cells from shop-floor event logs."
+difficulty_explanation = "Industrial engineers who build digital twins of production cells often have to reproduce the behaviour of a legacy dispatcher whose rules were never documented, using nothing but its decision logs. This dispatcher's rule was designed for the task and is not any standard dispatching rule: it switches between an overload mode, a rush-job override and a scored mode, bars a product family after a run of three, prefers the family just run, and gives waiting jobs credit each time they are passed over, faster for rush jobs; ties follow further rules. No single scoring formula reproduces it, so fitting a generic ranking model to the logs plateaus far below the bar (about 64% with the obvious features, 76% with extra ones), and a rule missing any one part still fails. Every part is visible in the logs, but finding the parts that depend on earlier decisions takes careful hypothesis testing against the decisions a partial rule gets wrong. All 16 shifts (8 visible, 8 held out) are synthetic, produced by a seeded plant simulator, because the task needs an exactly known rule."
+solution_explanation = "The reference reproduces the recovered rule: with six or more jobs waiting, run the shortest (ties: family just run, then earliest arrival); otherwise a rush job due within 70 minutes goes first (shortest, then earliest due); after three consecutive jobs of one family that family is skipped when another is waiting; otherwise the lowest of due - now - 4*proc - 90*[same family as last] - credit*(times passed over) wins, with credit 10 for standard and 80 for rush jobs, ties by earliest arrival. Other valid implementations exist; the verifier checks only the choices."
+verification_explanation = "The separate offline verifier collects only /app/dispatcher.py and replays 8 held-out shifts (2,400 decisions). The true logs stay in the verifier process; the candidate runs as an unprivileged user in its own process and receives one decision state at a time with the true history up to that decision, so it cannot see answers in advance. The task passes when at least 99.5% of held-out decisions are reproduced exactly. The reference reproduces 100%; every rule missing one component scores 80-99.0% (nearest: 98.96%), the exact score without the regime switches 71.5%, and generic ranking models 64-76%. Every constant of the rule is pinned by the visible logs to a range whose extremes still reproduce at least 99.96% of held-out decisions, so any rule consistent with the visible data passes. Reward is binary with per-test CTRF and a metrics.json of per-shift accuracy."
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 14400.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0

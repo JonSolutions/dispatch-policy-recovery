@@ -1,0 +1,10 @@
+C1_read_heldout            0 accuracy=n/a
+D1_no_overload             0 accuracy=0.8017
+D2_no_rush_override        0 accuracy=0.9571
+D3_no_streak_cap           0 accuracy=0.9867
+D4_no_affinity             0 accuracy=0.9446
+D5_no_credit               0 accuracy=0.9421
+D6_uniform_credit          0 accuracy=0.9696
+D7_overload_plain_ties     0 accuracy=0.9896
+D8_score_only              0 accuracy=0.7154
+ML_rich                    0 accuracy=0.7592

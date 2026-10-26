@@ -1,0 +1,67 @@
+{
+ "OVERLOAD": {
+  "consistent_range": [
+   6.0,
+   6.0
+  ],
+  "heldout_at_ends": {
+   "6.0": 1.0
+  }
+ },
+ "STREAK": {
+  "consistent_range": [
+   3.0,
+   3.0
+  ],
+  "heldout_at_ends": {
+   "3.0": 1.0
+  }
+ },
+ "RUSH_WINDOW": {
+  "consistent_range": [
+   70.0,
+   70.0
+  ],
+  "heldout_at_ends": {
+   "70.0": 1.0
+  }
+ },
+ "P_WEIGHT": {
+  "consistent_range": [
+   3.9999999999999973,
+   3.9999999999999973
+  ],
+  "heldout_at_ends": {
+   "3.9999999999999973": 1.0
+  }
+ },
+ "AFFINITY": {
+  "consistent_range": [
+   88.0,
+   90.0
+  ],
+  "heldout_at_ends": {
+   "88.0": 0.9996,
+   "90.0": 1.0
+  }
+ },
+ "CREDIT_std": {
+  "consistent_range": [
+   10.0,
+   10.0
+  ],
+  "heldout_at_ends": {
+   "10.0": 1.0
+  }
+ },
+ "CREDIT_rush": {
+  "consistent_range": [
+   80.0,
+   82.0
+  ],
+  "heldout_at_ends": {
+   "80.0": 1.0,
+   "82.0": 1.0
+  }
+ }
+}
